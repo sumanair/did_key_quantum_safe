@@ -17,8 +17,7 @@
 ### 1. Clone or Download Project
 
 ```bash
-cd /Users/sumapnair/Technology/IP/
-git clone <repository-url> did_key_quantum_safe
+git clone https://github.com/sumanair/did_key_quantum_safe.git
 cd did_key_quantum_safe
 ```
 

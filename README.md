@@ -16,7 +16,7 @@ Current did:key uses Ed25519/ECDSA, which will be broken by quantum computers vi
 
 ### Recommended Timeline
 
-- **2024-2026**: Add PQC support (now)
+- **2024-2026**: Add PQC support (work began 2024)
 - **2028-2029**: Require PQC for new credentials
 - **2030+**: Ed25519 becomes obsolete
 
@@ -49,6 +49,22 @@ This project implements all three NIST-approved signature algorithms applicable 
 | **Hybrid** | Both secure | 2,484 bytes | Transition period (2024-2028) |
 
 Note: Signature sizes reflect our measured `pqcrypto` values and may vary slightly by implementation/parameters. See the measured sizes table below.
+
+**SSI Challenges with Larger Signatures:**
+- **Verifiable Credentials**: VCs embed proofs; 2-8 KB signatures significantly increase credential size for storage, transmission, and mobile wallet performance
+- **Selective Disclosure**: BBS+ and similar schemes compound size issues when multiple signatures/proofs are needed per credential
+- **QR Codes**: Dilithium2 signatures (~2.4 KB) approach or exceed QR capacity; consider Falcon-512 or URL shorteners for physical credential sharing
+- **Blockchain Anchoring**: Higher transaction costs and block space for DID operations when signatures are recorded on-chain
+- **Mobile Wallets**: Bandwidth and battery drain during signature verification at scale (e.g., conference check-in scanning hundreds of VCs)
+
+**Industry & Research Progress:**
+
+Alongside standardization, there is active industry and research effort focused on making post-quantum cryptography operational at scale. NIST continues to publish deployment and migration guidance, IBM's Quantum Safe initiative provides enterprise-ready tooling and architectural patterns for PQC adoption, and large platforms such as Cloudflare are already running hybrid post-quantum cryptography in production TLS environments. Together, these efforts show that PQC is rapidly transitioning from theory to deployable systems, with practical approaches emerging to manage real-world complexity.
+
+**References:**
+- NIST PQC Project: https://csrc.nist.gov/projects/post-quantum-cryptography
+- IBM Quantum Safe: https://www.ibm.com/quantum/quantum-safe
+- Cloudflare PQC Deployment: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 
 See [docs/algorithm-comparison.md](docs/algorithm-comparison.md) for detailed comparison.
 
@@ -101,7 +117,7 @@ Note: Sizes can vary slightly across libraries/parameter sets; these reflect the
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/sumanair/did_key_quantum_safe.git
 cd did_key_quantum_safe
 python3 -m venv venv
 source venv/bin/activate
@@ -151,6 +167,10 @@ pytest tests/ -v
 - [Multicodec Table](https://github.com/multiformats/multicodec/blob/master/table.csv)
 - [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/)
 - [FALCON](https://falcon-sign.info/)
+
+## Disclaimer
+
+This is an experimental reference implementation for educational and research purposes. It is provided "as-is" without warranty of any kind. The author makes no guarantees regarding the security, correctness, or suitability of this code for production use. Users are responsible for their own security assessments and should consult cryptographic experts before deploying any post-quantum cryptography in production systems.
 
 ## License
 

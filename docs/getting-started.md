@@ -13,7 +13,7 @@ This project uses `did:key` as a simple, self-contained example so you can gener
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/sumanair/did_key_quantum_safe.git
 cd did_key_quantum_safe
 ```
 

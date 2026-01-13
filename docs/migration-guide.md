@@ -132,6 +132,15 @@ base58>=2.1.1
 cryptography>=41.0.0
 ```
 
+**Consider Enterprise Tooling:**
+
+For production deployments at scale, consider leveraging enterprise-grade frameworks and tooling:
+- **IBM Quantum Safe**: Provides enterprise-ready cryptographic libraries, architectural guidance, and migration toolkits for deploying PQC across IT infrastructure
+- **Open Quantum Safe (OQS)**: Community-driven project offering liboqs C library and language wrappers for prototyping and integration
+- **Cloudflare**: Offers production-tested hybrid PQC approaches in their TLS stack, providing real-world deployment patterns
+
+These platforms have battle-tested implementations and can accelerate migration timelines while reducing implementation risk.
+
 ### Step 2.2: Library Integration
 
 **Add quantum-safe DID generation:**
@@ -628,11 +637,3 @@ def verify_with_fallback(did, message, signature):
 - [did:key Specification](https://w3c-ccg.github.io/did-method-key/)
 - [Open Quantum Safe](https://openquantumsafe.org/)
 - [PQCrypto Library](https://github.com/PQClean/PQClean)
-
-## Support
-
-For questions or issues during migration:
-- GitHub Issues: [project-repo]/issues
-- Email: security@example.com
-- Documentation: docs/
-- Community: [Discord/Slack channel]
